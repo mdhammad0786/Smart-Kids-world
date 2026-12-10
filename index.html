@@ -171,6 +171,36 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<button id="installButton" onclick="installApp()"
+style="display:none; width:100%; padding:15px; font-size:18px; background:#7048e8; color:white; border:0; border-radius:12px;">
+📲 Install Smart Kids World
+</button>
 
+<script>
+let deferredPrompt = null;
+const installButton = document.getElementById("installButton");
+
+window.addEventListener("beforeinstallprompt", (event) => {
+  event.preventDefault();
+  deferredPrompt = event;
+  installButton.style.display = "block";
+});
+
+async function installApp() {
+  if (!deferredPrompt) {
+    alert("Chrome ke 3 dots ⋮ par click karein, phir Install app ya Add to Home screen chunein.");
+    return;
+  }
+
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  installButton.style.display = "none";
+}
+
+window.addEventListener("appinstalled", () => {
+  installButton.style.display = "none";
+});
+</script>
 </body>
 </html>
