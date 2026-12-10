@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Smart Kids World</title>
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#7048e8">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#b8edff,#f4e5ff);
+ color:#30345a;
+ text-align:center;
+}
+.container{
+ max-width:650px;
+ margin:35px auto;
+ padding:20px;
+}
+.card{
+ background:white;
+ padding:30px 20px;
+ border-radius:28px;
+ box-shadow:0 10px 30px #49358b20;
+}
+.logo{font-size:85px}
+h1{color:#7048e8;font-size:30px}
+p{line-height:1.6}
+.features{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:12px;
+ margin:25px 0;
+}
+.feature{
+ background:#f1edff;
+ padding:17px 8px;
+ border-radius:16px;
+ font-weight:bold;
+}
+.btn{
+ display:block;
+ width:100%;
+ padding:16px;
+ margin:12px 0;
+ border:0;
+ border-radius:14px;
+ font-size:18px;
+ font-weight:bold;
+ color:white;
+ background:linear-gradient(135deg,#7048e8,#bd68ed);
+ text-decoration:none;
+ cursor:pointer;
+}
+.whatsapp{background:#20b85a}
+.qr{
+ width:190px;
+ height:190px;
+ object-fit:contain;
+ margin:15px auto;
+}
+.small{font-size:13px;color:#777}
+</style>
+</head>
+
+<body>
+<div class="container">
+<div class="card">
+
+<div class="logo">🦁</div>
+<h1>🌈 Smart Kids World</h1>
+
+<h3>Learn • Play • Grow</h3>
+
+<p>
+Welcome to Smart Kids World!<br>
+A fun learning world for children.
+</p>
+
+<div class="features">
+<div class="feature">🔤 English ABC</div>
+<div class="feature">अ आ इ Hindi</div>
+<div class="feature">🔢 Numbers</div>
+<div class="feature">🐯 Animals</div>
+<div class="feature">🧠 Quiz Games</div>
+<div class="feature">🏆 Star Rewards</div>
+</div>
+
+<button class="btn" id="installButton" onclick="installApp()">
+📲 INSTALL APP
+</button>
+
+<h3>Or Scan QR Code</h3>
+<p>Scan with your phone camera to open the app.</p>
+
+<img class="qr" id="qrCode" alt="Smart Kids World QR Code">
+
+<p class="small">
+Open the link in Chrome and choose Install app.
+</p>
+
+<a class="btn whatsapp" id="shareButton" href="#" target="_blank">
+🟢 SHARE ON WHATSAPP
+</a>
+
+<a class="btn" href="./index.html">
+🏠 OPEN SMART KIDS WORLD
+</a>
+
+</div>
+
+<p class="small">❤️ Made for curious little minds ❤️</p>
+</div>
+
+<script>
+const appLink = "https://mdhammad0786.github.io/Smart-Kids-world/";
+
+document.getElementById("qrCode").src =
+"https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=" +
+encodeURIComponent(appLink);
+
+document.getElementById("shareButton").href =
+"https://wa.me/?text=" +
+encodeURIComponent("🌈 Smart Kids World – Learn, Play & Grow! Install our free learning app: " + appLink);
+
+let deferredPrompt = null;
+
+window.addEventListener("beforeinstallprompt", function(event){
+ event.preventDefault();
+ deferredPrompt = event;
+});
+
+async function installApp(){
+ if(deferredPrompt){
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+ }else{
+  alert("Chrome ke 3 dots ⋮ par click karein aur Install app select karein.");
+ }
+}
+</script>
+
+</body>
+</html>
