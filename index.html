@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Kids World</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#eaf6ff;color:#26334a}
+header{background:linear-gradient(135deg,#6547dc,#a66bea);color:white;text-align:center;padding:25px;border-radius:0 0 25px 25px}
+header h1{font-size:28px}
+main{max-width:850px;margin:auto;padding:16px}
+h2{color:#6244c5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tile{border:0;border-radius:20px;padding:22px 8px;font-size:19px;font-weight:bold;min-height:115px;box-shadow:0 5px 0 #0002}
+.tile span{display:block;font-size:36px;margin-bottom:8px}
+.purple{background:#ded3ff}.yellow{background:#fff0ad}
+.green{background:#c9f3d4}.pink{background:#ffd8e9}
+.blue{background:#cceaff}.orange{background:#ffdfc4}
+.panel{background:white;padding:18px;border-radius:20px;margin-top:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.learn{background:#f1edff;border-radius:14px;padding:12px 4px;text-align:center;font-weight:bold}
+.learn strong{display:block;font-size:30px;color:#6244c5}
+button{cursor:pointer}
+.action{background:#6547dc;color:white;border:0;padding:12px 18px;border-radius:12px;margin:5px}
+.back{background:#64748b}
+.answer{display:block;width:100%;padding:14px;margin:9px 0;border:2px solid #ded3ff;border-radius:12px;background:#f7f5ff;font-size:18px}
+footer{text-align:center;padding:25px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<h1>🌈 Smart Kids World</h1>
+<p>Learn • Play • Grow</p>
+<p>⭐ My Stars: <b id="stars">0</b></p>
+</header>
+<main>
+<section id="home">
+<h2>Choose What to Learn</h2>
+<div class="grid">
+<button class="tile purple" onclick="openPage('abc')"><span>🔤</span>English ABC</button>
+<button class="tile pink" onclick="openPage('hindi')"><span>अ आ इ</span>Hindi</button>
+<button class="tile yellow" onclick="openPage('numbers')"><span>🔢</span>Numbers</button>
+<button class="tile green" onclick="openPage('animals')"><span>🦁</span>Animals</button>
+<button class="tile blue" onclick="startQuiz()"><span>🧠</span>Quiz Game</button>
+<button class="tile orange" onclick="openPage('rewards')"><span>🏆</span>Rewards</button>
+</div>
+</section>
+
+<section id="abc" class="panel" hidden>
+<h2>English Alphabet</h2>
+<div id="abcList" class="cards"></div>
+<button class="action back" onclick="home()">Home</button>
+</section>
+
+<section id="hindi" class="panel" hidden>
+<h2>हिंदी वर्णमाला</h2>
+<div id="hindiList" class="cards"></div>
+<button class="action back" onclick="home()">Home</button>
+</section>
+
+<section id="numbers" class="panel" hidden>
+<h2>Learn Numbers</h2>
+<div id="numberList" class="cards"></div>
+<button class="action back" onclick="home()">Home</button>
+</section>
+
+<section id="animals" class="panel" hidden>
+<h2>Animals and Birds</h2>
+<div id="animalList" class="cards"></div>
+<button class="action back" onclick="home()">Home</button>
+</section>
+
+<section id="quiz" class="panel" hidden>
+<h2>Quiz Time!</h2>
+<div id="quizArea"></div>
+<button class="action back" onclick="home()">Home</button>
+</section>
+
+<section id="rewards" class="panel" hidden>
+<h2>🏆 My Rewards</h2>
+<h1>⭐ <span id="rewardCount">0</span> Stars</h1>
+<button class="action back" onclick="home()">Home</button>
+</section>
+</main>
+<footer>Made with ❤️ for curious minds</footer>
+
+<script>
+let stars=Number(localStorage.getItem("kidsStars")||0);
+function updateStars(){
+ document.getElementById("stars").textContent=stars;
+ document.getElementById("rewardCount").textContent=stars;
+ localStorage.setItem("kidsStars",stars);
+}
+function speak(word,lang){
+ if(!window.speechSynthesis){alert("Voice not supported");return;}
+ speechSynthesis.cancel();
+ let msg=new SpeechSynthesisUtterance(word);
+ msg.lang=lang||"en-IN";
+ speechSynthesis.speak(msg);
+}
+function openPage(id){
+ home();
+ document.getElementById("home").hidden=true;
+ document.getElementById(id).hidden=false;
+ if(id==="rewards")updateStars();
+}
+function home(){
+ ["abc","hindi","numbers","animals","quiz","rewards"].forEach(id=>document.getElementById(id).hidden=true);
+ document.getElementById("home").hidden=false;
+}
+function makeCards(id,items,lang){
+ document.getElementById(id).innerHTML=items.map(item=>
+ `<div class="learn"><strong>${item[0]}</strong>${item[1]}<br><button class="action" onclick="speak('${item[1]}','${lang}')">🔊 Listen</button></div>`
+ ).join("");
+}
+makeCards("abcList","ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((x,i)=>[x,["Apple","Ball","Cat","Dog","Elephant","Fish","Goat","Hat","Ice cream","Jug","Kite","Lion","Mango","Nest","Orange","Parrot","Queen","Rabbit","Sun","Tiger","Umbrella","Van","Watch","Xylophone","Yak","Zebra"][i]]),"en-IN");
+makeCards("hindiList",["अ","आ","इ","ई","उ","ऊ","ए","ऐ","ओ","औ","क","ख","ग","घ","च","छ","ज","झ","ट","ठ","ड","त","द","न","प","ब","म","य","र","ल","व","श","स","ह"].map(x=>[x,"अक्षर "+x]),"hi-IN");
+makeCards("numberList",["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"].map((x,i)=>[i+1,x]),"en-IN");
+makeCards("animalList",[["🦁","Lion - शेर"],["🐘","Elephant - हाथी"],["🐱","Cat - बिल्ली"],["🐶","Dog - कुत्ता"],["🐒","Monkey - बंदर"],["🐰","Rabbit - खरगोश"],["🐦","Bird - चिड़िया"],["🐟","Fish - मछली"],["🐄","Cow - गाय"]],"hi-IN");
+
+const questions=[
+ {q:"King of the jungle?",a:["Lion","Cow","Rabbit"],c:"Lion"},
+ {q:"2 + 3 = ?",a:["4","5","6"],c:"5"},
+ {q:"Apple in Hindi?",a:["आम","सेब","केला"],c:"सेब"},
+ {q:"Days in a week?",a:["5","6","7"],c:"7"},
+ {q:"Which is a bird?",a:["Fish","Parrot","Dog"],c:"Parrot"}
+];
+let qi=0,score=0;
+function startQuiz(){
+ qi=0;score=0;openPage("quiz");nextQuestion();
+}
+function nextQuestion(){
+ if(qi>=questions.length){
+ document.getElementById("quizArea").innerHTML="<h2>🎉 Quiz Complete!</h2><p>Your score: "+score+"/"+questions.length+"</p><button class='action' onclick='startQuiz()'>Play Again</button>";
+ return;
+ }
+ let q=questions[qi];
+ document.getElementById("quizArea").innerHTML="<p>Question "+(qi+1)+" of "+questions.length+"</p><h3>"+q.q+"</h3>"+q.a.map((a,i)=>"<button class='answer' onclick='checkAnswer("+i+")'>"+a+"</button>").join("");
+}
+function checkAnswer(index){
+ let q=questions[qi];
+ let correct=q.a[index]===q.c;
+ if(correct){score++;stars++;updateStars();}
+ document.getElementById("quizArea").innerHTML+="<p>"+(correct?"🎉 Correct! You earned a star!":"😊 Good try! Answer: "+q.c)+"</p><button class='action' onclick='nextQuestion()'>Next ➜</button>";
+ qi++;
+}
+updateStars();
+</script>
+</body>
+</html>
