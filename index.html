@@ -5,8 +5,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Kids World</title>
- <link rel="manifest" href="./manifest.json">
+
+<link rel="manifest" href="./manifest.json">
 <meta name="theme-color" content="#7048e8">
+<meta name="description" content="Learn, Play and Grow with Smart Kids World">
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(160deg,#b8edff,#f4e5ff);color:#30345a}
@@ -37,18 +40,24 @@ button{cursor:pointer}
 .answer{display:block;width:100%;padding:14px;margin:10px 0;border:2px solid #d8ccff;border-radius:14px;background:#f5f1ff;font-size:18px}
 select{padding:11px;border:2px solid #d8ccff;border-radius:12px;font-size:15px}
 footer{text-align:center;padding:25px;color:#656080}
+.install-button{display:block;width:100%;padding:15px;font-size:18px;background:#7048e8;color:white;border:0;border-radius:14px;margin:18px 0;box-shadow:0 5px 0 #5835b5}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="mascot">🦁</div>
 <h1>🌈 Smart Kids World</h1>
 <p>Learn • Play • Grow</p>
 <div class="stars">⭐ My Stars: <span id="stars">0</span></div>
 </header>
+
 <main>
+
 <section id="home">
+
 <div class="panel">
 <h2>👋 Welcome, Little Champion!</h2>
 <p>Choose your learning level:</p>
@@ -59,7 +68,13 @@ footer{text-align:center;padding:25px;color:#656080}
 <option>Challenge Champion (13+)</option>
 </select>
 </div>
+
+<button type="button" id="installButton" class="install-button" onclick="installApp()">
+📲 Install Smart Kids World
+</button>
+
 <h2>🎮 Let's Start Learning!</h2>
+
 <div class="grid">
 <button class="tile purple" onclick="openPage('abc')"><span>🔤</span>English ABC</button>
 <button class="tile pink" onclick="openPage('hindi')"><span>अ आ इ</span>Hindi Varnamala</button>
@@ -68,27 +83,39 @@ footer{text-align:center;padding:25px;color:#656080}
 <button class="tile blue" onclick="startQuiz()"><span>🧠</span>Quiz Game</button>
 <button class="tile orange" onclick="openPage('rewards')"><span>🏆</span>My Rewards</button>
 </div>
+
 </section>
+
 <section id="abc" class="panel" hidden>
-<h2>🔤 English Alphabet</h2><div id="abcList" class="cards"></div>
+<h2>🔤 English Alphabet</h2>
+<div id="abcList" class="cards"></div>
 <button class="action back" onclick="home()">← Home</button>
 </section>
+
 <section id="hindi" class="panel" hidden>
-<h2>अ आ इ - हिंदी वर्णमाला</h2><div id="hindiList" class="cards"></div>
+<h2>अ आ इ - हिंदी वर्णमाला</h2>
+<div id="hindiList" class="cards"></div>
 <button class="action back" onclick="home()">← Home</button>
 </section>
+
 <section id="numbers" class="panel" hidden>
-<h2>🔢 Learn Numbers</h2><div id="numberList" class="cards"></div>
+<h2>🔢 Learn Numbers</h2>
+<div id="numberList" class="cards"></div>
 <button class="action back" onclick="home()">← Home</button>
 </section>
+
 <section id="animals" class="panel" hidden>
-<h2>🐘 Animals and Birds</h2><div id="animalList" class="cards"></div>
+<h2>🐘 Animals and Birds</h2>
+<div id="animalList" class="cards"></div>
 <button class="action back" onclick="home()">← Home</button>
 </section>
+
 <section id="quiz" class="panel" hidden>
-<h2>🧠 Super Quiz!</h2><div id="quizArea"></div>
+<h2>🧠 Super Quiz!</h2>
+<div id="quizArea"></div>
 <button class="action back" onclick="home()">← Home</button>
 </section>
+
 <section id="rewards" class="panel" hidden>
 <h2>🏆 My Rewards</h2>
 <div style="font-size:65px;text-align:center">🏅</div>
@@ -96,41 +123,72 @@ footer{text-align:center;padding:25px;color:#656080}
 <p style="text-align:center">Keep learning to become a champion!</p>
 <button class="action back" onclick="home()">← Home</button>
 </section>
+
 </main>
+
 <footer>❤️ Made for curious little minds ❤️</footer>
+
 <script>
 let stars=Number(localStorage.getItem("kidsStars")||0);
+
 function updateStars(){
  document.getElementById("stars").textContent=stars;
  document.getElementById("rewardCount").textContent=stars;
  localStorage.setItem("kidsStars",stars);
 }
+
 function speak(word,lang){
- if(!("speechSynthesis" in window)){alert("Voice is not available in this browser.");return;}
+ if(!("speechSynthesis" in window)){
+  alert("Voice is not available in this browser.");
+  return;
+ }
  speechSynthesis.cancel();
  let msg=new SpeechSynthesisUtterance(word);
- msg.lang=lang;msg.rate=.85;speechSynthesis.speak(msg);
+ msg.lang=lang;
+ msg.rate=.85;
+ speechSynthesis.speak(msg);
 }
+
 function openPage(id){
  home();
  document.getElementById("home").hidden=true;
  document.getElementById(id).hidden=false;
  if(id==="rewards")updateStars();
 }
+
 function home(){
- ["abc","hindi","numbers","animals","quiz","rewards"].forEach(id=>document.getElementById(id).hidden=true);
+ ["abc","hindi","numbers","animals","quiz","rewards"].forEach(id=>{
+  document.getElementById(id).hidden=true;
+ });
  document.getElementById("home").hidden=false;
 }
+
 function makeCards(id,items,lang){
  document.getElementById(id).innerHTML=items.map(item=>
- `<div class="learn"><strong>${item[0]}</strong>${item[1]}<br><button class="action" onclick="speak('${item[2]||item[1]}','${lang}')">🔊 Listen</button></div>`
+  `<div class="learn"><strong>${item[0]}</strong>${item[1]}<br><button class="action" onclick="speak('${item[2]||item[1]}','${lang}')">🔊 Listen</button></div>`
  ).join("");
 }
+
 const words=["Apple","Ball","Cat","Dog","Elephant","Fish","Goat","Hat","Ice cream","Jug","Kite","Lion","Mango","Nest","Orange","Parrot","Queen","Rabbit","Sun","Tiger","Umbrella","Van","Watch","Xylophone","Yak","Zebra"];
+
 makeCards("abcList","ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((x,i)=>[x,words[i],x+" for "+words[i]]),"en-IN");
+
 makeCards("hindiList",["अ","आ","इ","ई","उ","ऊ","ए","ऐ","ओ","औ","क","ख","ग","घ","च","छ","ज","झ","ट","ठ","ड","त","द","न","प","ब","म","य","र","ल","व","श","स","ह"].map(x=>[x,"अक्षर "+x,x]),"hi-IN");
+
 makeCards("numberList",["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"].map((x,i)=>[i+1,x,x]),"en-IN");
-makeCards("animalList",[["🦁","Lion","Lion शेर"],["🐘","Elephant","Elephant हाथी"],["🐱","Cat","Cat बिल्ली"],["🐶","Dog","Dog कुत्ता"],["🐒","Monkey","Monkey बंदर"],["🐰","Rabbit","Rabbit खरगोश"],["🐦","Bird","Bird चिड़िया"],["🐟","Fish","Fish मछली"],["🐄","Cow","Cow गाय"]],"hi-IN");
+
+makeCards("animalList",[
+ ["🦁","Lion","Lion शेर"],
+ ["🐘","Elephant","Elephant हाथी"],
+ ["🐱","Cat","Cat बिल्ली"],
+ ["🐶","Dog","Dog कुत्ता"],
+ ["🐒","Monkey","Monkey बंदर"],
+ ["🐰","Rabbit","Rabbit खरगोश"],
+ ["🐦","Bird","Bird चिड़िया"],
+ ["🐟","Fish","Fish मछली"],
+ ["🐄","Cow","Cow गाय"]
+],"hi-IN");
+
 const questions=[
  {q:"Which animal is called the king of the jungle?",a:["Lion","Cow","Rabbit"],c:"Lion"},
  {q:"2 + 3 = ?",a:["4","5","6"],c:"5"},
@@ -138,69 +196,91 @@ const questions=[
  {q:"How many days are in a week?",a:["5","6","7"],c:"7"},
  {q:"Which one is a bird?",a:["Fish","Parrot","Dog"],c:"Parrot"}
 ];
+
 let qi=0,score=0;
-function startQuiz(){qi=0;score=0;openPage("quiz");nextQuestion();}
+
+function startQuiz(){
+ qi=0;
+ score=0;
+ openPage("quiz");
+ nextQuestion();
+}
+
 function nextQuestion(){
  if(qi>=questions.length){
- document.getElementById("quizArea").innerHTML="<h2>🎉 Quiz Complete!</h2><p>Your score: "+score+"/"+questions.length+"</p><button class='action' onclick='startQuiz()'>Play Again</button>";
- return;
+  document.getElementById("quizArea").innerHTML="<h2>🎉 Quiz Complete!</h2><p>Your score: "+score+"/"+questions.length+"</p><button class='action' onclick='startQuiz()'>Play Again</button>";
+  return;
  }
+
  let q=questions[qi];
  document.getElementById("quizArea").innerHTML="<p>Question "+(qi+1)+" of "+questions.length+"</p><h3>"+q.q+"</h3>"+q.a.map((a,i)=>"<button class='answer' onclick='checkAnswer("+i+")'>"+a+"</button>").join("");
 }
+
 function checkAnswer(index){
- let q=questions[qi],correct=q.a[index]===q.c;
- if(correct){score++;stars++;updateStars();}
+ let q=questions[qi];
+ let correct=q.a[index]===q.c;
+
+ if(correct){
+  score++;
+  stars++;
+  updateStars();
+ }
+
  let area=document.getElementById("quizArea");
  area.innerHTML+="<p>"+(correct?"🎉 Correct! You earned a star!":"😊 Good try! Correct answer: "+q.c)+"</p><button class='action' onclick='nextQuestion()'>Next ➜</button>";
  qi++;
 }
+
 updateStars();
 </script>
 
 <script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function () {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(function () {
-        console.log("Offline support enabled!");
-      })
-      .catch(function (error) {
-        console.error("Service worker error:", error);
-      });
-  });
+// Register offline support
+if("serviceWorker" in navigator){
+ window.addEventListener("load",function(){
+  navigator.serviceWorker.register("./service-worker.js")
+   .then(function(){
+    console.log("Offline support enabled!");
+   })
+   .catch(function(error){
+    console.error("Service worker error:",error);
+   });
+ });
 }
-</script>
-<button id="installButton" onclick="installApp()"
-style="display:none; width:100%; padding:15px; font-size:18px; background:#7048e8; color:white; border:0; border-radius:12px;">
-📲 Install Smart Kids World
-</button>
 
-<script>
-let deferredPrompt = null;
-const installButton = document.getElementById("installButton");
+// Install app button
+let deferredPrompt=null;
+const installButton=document.getElementById("installButton");
 
-window.addEventListener("beforeinstallprompt", (event) => {
-  event.preventDefault();
-  deferredPrompt = event;
-  installButton.style.display = "block";
+// Hide the button if the app is already running as an installed app
+if(window.matchMedia("(display-mode: standalone)").matches || navigator.standalone===true){
+ installButton.style.display="none";
+}
+
+window.addEventListener("beforeinstallprompt",function(event){
+ event.preventDefault();
+ deferredPrompt=event;
+ installButton.style.display="block";
 });
 
-async function installApp() {
-  if (!deferredPrompt) {
-    alert("Chrome ke 3 dots ⋮ par click karein, phir Install app ya Add to Home screen chunein.");
-    return;
-  }
-
+async function installApp(){
+ if(deferredPrompt){
   deferredPrompt.prompt();
-  await deferredPrompt.userChoice;
-  deferredPrompt = null;
-  installButton.style.display = "none";
+  const choice=await deferredPrompt.userChoice;
+  deferredPrompt=null;
+
+  if(choice.outcome==="accepted"){
+   installButton.style.display="none";
+  }
+ }else{
+  alert("Chrome ke 3 dots ⋮ par click karein, phir Install app ya Add to Home screen chunein.");
+ }
 }
 
-window.addEventListener("appinstalled", () => {
-  installButton.style.display = "none";
+window.addEventListener("appinstalled",function(){
+ installButton.style.display="none";
 });
 </script>
+
 </body>
 </html>
