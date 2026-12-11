@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "smart-kids-world-v1";
+const CACHE_NAME = "smart-kids-world-v2";
 
 const FILES_TO_CACHE = [
   "./",
