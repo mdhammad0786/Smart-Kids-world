@@ -3,284 +3,515 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Smart Kids World</title>
-
-<link rel="manifest" href="./manifest.json">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#7048e8">
-<meta name="description" content="Learn, Play and Grow with Smart Kids World">
+<link rel="manifest" href="./manifest.json">
+<title>Smart Kids World</title>
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:linear-gradient(160deg,#b8edff,#f4e5ff);color:#30345a}
-header{background:linear-gradient(135deg,#7048e8,#bd68ed);color:white;text-align:center;padding:25px 12px 30px;border-radius:0 0 35px 35px;box-shadow:0 8px 0 #5835b5}
-header h1{font-size:30px;margin:8px}
-.mascot{font-size:65px;animation:bounce 2s infinite}
-@keyframes bounce{50%{transform:translateY(-9px) rotate(4deg)}}
-.stars{display:inline-block;background:#fff3a5;color:#6b4b00;padding:10px 20px;border-radius:25px;font-weight:bold}
-main{max-width:900px;margin:auto;padding:18px}
-h2{color:#593bb5}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
-.tile{border:0;border-radius:23px;padding:20px 8px;min-height:135px;font-size:18px;font-weight:bold;color:#30345a;box-shadow:0 8px 0 #0002,0 12px 18px #0001;cursor:pointer;transition:.15s}
-.tile:active{transform:translateY(6px);box-shadow:0 2px 0 #0002}
-.tile span{display:block;font-size:48px;margin-bottom:10px}
-.purple{background:linear-gradient(#eee5ff,#cbb8ff)}
-.pink{background:linear-gradient(#ffe7f1,#ffb9d7)}
-.yellow{background:linear-gradient(#fff6bd,#ffdc71)}
-.green{background:linear-gradient(#e0ffe7,#a9eebd)}
-.blue{background:linear-gradient(#e0f5ff,#a9dcff)}
-.orange{background:linear-gradient(#ffedda,#ffc48d)}
-.panel{background:#fff;padding:20px;border-radius:23px;margin-top:18px;box-shadow:0 7px 18px #4b39851c}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.learn{background:#f0edff;border-radius:17px;padding:13px 5px;text-align:center;font-weight:bold;box-shadow:0 4px 0 #d5caff}
-.learn strong{display:block;font-size:32px;color:#6547cb;margin-bottom:7px}
-button{cursor:pointer}
-.action{background:linear-gradient(#8b69ee,#603ed0);color:white;border:0;padding:12px 18px;border-radius:14px;margin:7px 3px;font-size:16px;box-shadow:0 4px 0 #42279a}
-.back{background:linear-gradient(#8492a6,#586579);box-shadow:0 4px 0 #3f4b5b}
-.answer{display:block;width:100%;padding:14px;margin:10px 0;border:2px solid #d8ccff;border-radius:14px;background:#f5f1ff;font-size:18px}
-select{padding:11px;border:2px solid #d8ccff;border-radius:12px;font-size:15px}
-footer{text-align:center;padding:25px;color:#656080}
-.install-button{display:block;width:100%;padding:15px;font-size:18px;background:#7048e8;color:white;border:0;border-radius:14px;margin:18px 0;box-shadow:0 5px 0 #5835b5}
-@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:linear-gradient(135deg,#e8f5ff,#f5eaff);
+ color:#25234a;
+}
+header{
+ background:linear-gradient(120deg,#7048e8,#a45be8);
+ color:white;text-align:center;padding:22px 12px;
+ border-radius:0 0 28px 28px;
+}
+header h1{margin:5px;font-size:30px}
+header p{margin:7px}
+.container{max-width:900px;margin:auto;padding:15px}
+.panel{
+ background:white;padding:18px;margin:14px 0;
+ border-radius:20px;box-shadow:0 5px 18px #4d39851a;
+}
+h2{color:#7048e8;margin-top:5px}
+button,select{
+ border:0;border-radius:14px;padding:13px 17px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ margin:5px;
+}
+button{background:#7048e8;color:white}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:#eae5ff;color:#5035ad}
+.green{background:#18a878}
+.orange{background:#ff9d36}
+.red{background:#e85b69}
+.home-grid,.cards,.difficulty-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.tile{
+ padding:20px 10px;border-radius:18px;text-align:center;
+ background:#f2edff;font-size:19px;font-weight:bold;
+ cursor:pointer;border:2px solid transparent;
+}
+.tile:hover{border-color:#7048e8}
+.tile span{display:block;font-size:35px;margin-bottom:8px}
+.learning-card{
+ background:#f5f1ff;border-radius:16px;padding:18px;
+ text-align:center;font-size:19px;font-weight:bold;
+}
+.learning-card .big{font-size:40px;display:block;margin-bottom:8px}
+.hidden{display:none!important}
+select{background:#f1edff;color:#382b72;width:100%;max-width:320px}
+#stars{font-size:20px;font-weight:bold}
+.difficulty{
+ padding:18px 8px;border-radius:16px;text-align:center;
+ color:white;cursor:pointer;font-weight:bold;
+}
+.difficulty span{display:block;font-size:30px;margin-bottom:8px}
+.easy{background:#20ae79}
+.medium{background:#3187db}
+.hard{background:#e88b29}
+.expert{background:#d94d73}
+.quiz-top{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.timer-track{height:12px;background:#eee;border-radius:20px;overflow:hidden;margin:15px 0}
+#timerBar{height:100%;width:100%;background:#20ae79;transition:width 1s linear}
+#questionText{font-size:23px;line-height:1.5;text-align:center;margin:25px 0}
+.answer-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer-grid button{
+ min-height:65px;background:#eee9ff;color:#35266c;
+ border:2px solid #ddd4ff;font-size:17px;
+}
+.answer-grid button.correct{background:#d5f8e7;border-color:#20ae79;color:#12633e}
+.answer-grid button.wrong{background:#ffe0e4;border-color:#e85b69;color:#9c2332}
+#feedback{text-align:center;font-weight:bold;min-height:28px;margin:15px}
+.progress{background:#eee;height:10px;border-radius:20px;overflow:hidden}
+#progressBar{height:100%;background:#7048e8;width:0%}
+footer{text-align:center;color:#777;padding:20px}
+@media(max-width:500px){
+ header h1{font-size:25px}
+ .home-grid,.cards,.difficulty-grid{grid-template-columns:1fr 1fr}
+ #questionText{font-size:20px}
+ button{font-size:14px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-<div class="mascot">🦁</div>
-<h1>🌈 Smart Kids World</h1>
-<p>Learn • Play • Grow</p>
-<div class="stars">⭐ My Stars: <span id="stars">0</span></div>
+ <div style="font-size:48px">🦁</div>
+ <h1>Smart Kids World</h1>
+ <p>🌈 Learn • Play • Grow • Win</p>
 </header>
 
-<main>
-
-<section id="home">
+<div class="container">
 
 <div class="panel">
-<h2>👋 Welcome, Little Champion!</h2>
-<p>Choose your learning level:</p>
-<select id="level">
-<option>Little Learner (3–5)</option>
-<option>Young Explorer (6–8)</option>
-<option>Super Learner (9–12)</option>
-<option>Challenge Champion (13+)</option>
-</select>
+ <div class="quiz-top">
+  <div id="stars">⭐ Stars: <span id="starCount">0</span></div>
+  <div>🏆 <b id="rank">Beginner</b></div>
+ </div>
+ <p><b>Choose Your Age Level:</b></p>
+ <select id="ageLevel" onchange="updateSuggestion()">
+  <option value="little">Little Learner (3–5 years)</option>
+  <option value="young" selected>Young Explorer (6–8 years)</option>
+  <option value="super">Super Learner (9–12 years)</option>
+  <option value="champion">Challenge Champion (13+ years)</option>
+ </select>
+ <p id="suggestion">Suggested quiz: Easy / Medium</p>
 </div>
 
-<button type="button" id="installButton" class="install-button" onclick="installApp()">
-📲 Install Smart Kids World
-</button>
+<section id="home">
+ <div class="panel">
+  <h2>👋 Welcome, Little Champions!</h2>
+  <p>Choose what you want to learn today.</p>
+  <div class="home-grid">
+   <div class="tile" onclick="openSection('abc')"><span>🔤</span>English ABC</div>
+   <div class="tile" onclick="openSection('hindi')"><span>अ आ इ</span>Hindi Varnamala</div>
+   <div class="tile" onclick="openSection('numbers')"><span>🔢</span>Numbers</div>
+   <div class="tile" onclick="openSection('animals')"><span>🐘</span>Animals</div>
+   <div class="tile" onclick="openSection('quiz')"><span>🧠</span>Super Challenge</div>
+   <div class="tile" onclick="openSection('rewards')"><span>🏆</span>My Rewards</div>
+  </div>
+ </div>
+</section>
 
-<h2>🎮 Let's Start Learning!</h2>
+<section id="abc" class="hidden">
+ <div class="panel">
+  <button class="secondary" onclick="goHome()">← Home</button>
+  <h2>🔤 English Alphabet</h2>
+  <div class="cards" id="abcCards"></div>
+ </div>
+</section>
 
-<div class="grid">
-<button class="tile purple" onclick="openPage('abc')"><span>🔤</span>English ABC</button>
-<button class="tile pink" onclick="openPage('hindi')"><span>अ आ इ</span>Hindi Varnamala</button>
-<button class="tile yellow" onclick="openPage('numbers')"><span>🔢</span>Numbers</button>
-<button class="tile green" onclick="openPage('animals')"><span>🐯</span>Animals</button>
-<button class="tile blue" onclick="startQuiz()"><span>🧠</span>Quiz Game</button>
-<button class="tile orange" onclick="openPage('rewards')"><span>🏆</span>My Rewards</button>
+<section id="hindi" class="hidden">
+ <div class="panel">
+  <button class="secondary" onclick="goHome()">← Home</button>
+  <h2>अ आ इ हिंदी वर्णमाला</h2>
+  <div class="cards" id="hindiCards"></div>
+ </div>
+</section>
+
+<section id="numbers" class="hidden">
+ <div class="panel">
+  <button class="secondary" onclick="goHome()">← Home</button>
+  <h2>🔢 Learn Numbers</h2>
+  <div class="cards" id="numberCards"></div>
+ </div>
+</section>
+
+<section id="animals" class="hidden">
+ <div class="panel">
+  <button class="secondary" onclick="goHome()">← Home</button>
+  <h2>🐾 Animal World</h2>
+  <div class="cards" id="animalCards"></div>
+ </div>
+</section>
+
+<section id="quiz" class="hidden">
+ <div class="panel">
+  <button class="secondary" onclick="goHome()">← Home</button>
+  <h2>🧠 Super Challenge Quiz</h2>
+  <p>Choose your challenge level. Every round has 10 random questions in Hindi and English.</p>
+
+  <div id="difficultySelect">
+   <div class="difficulty-grid">
+    <div class="difficulty easy" onclick="startQuiz('easy')"><span>🌱</span>Easy</div>
+    <div class="difficulty medium" onclick="startQuiz('medium')"><span>🚀</span>Medium</div>
+    <div class="difficulty hard" onclick="startQuiz('hard')"><span>🔥</span>Hard</div>
+    <div class="difficulty expert" onclick="startQuiz('expert')"><span>👑</span>Expert</div>
+   </div>
+   <p style="text-align:center">⏱️ 15 seconds per question • ⭐ Earn stars • 🎯 Beat your best!</p>
+  </div>
+
+  <div id="quizGame" class="hidden">
+   <div class="quiz-top">
+    <b id="questionNumber">Question 1/10</b>
+    <b id="timeText">⏱️ 15 sec</b>
+    <b id="scoreText">⭐ 0</b>
+   </div>
+   <div class="timer-track"><div id="timerBar"></div></div>
+   <div class="progress"><div id="progressBar"></div></div>
+   <div id="questionText"></div>
+   <div class="answer-grid" id="answers"></div>
+   <div id="feedback"></div>
+   <div style="text-align:center">
+    <button id="nextButton" class="green hidden" onclick="nextQuestion()">Next Question →</button>
+   </div>
+  </div>
+
+  <div id="quizResult" class="hidden" style="text-align:center">
+   <div style="font-size:65px" id="resultEmoji">🏆</div>
+   <h2 id="resultTitle">Challenge Complete!</h2>
+   <h1 id="finalScore">0/10</h1>
+   <p id="resultMessage"></p>
+   <button onclick="startQuiz(lastDifficulty)">🔄 Play Again</button>
+   <button class="secondary" onclick="showDifficulty()">Change Level</button>
+  </div>
+ </div>
+</section>
+
+<section id="rewards" class="hidden">
+ <div class="panel">
+  <button class="secondary" onclick="goHome()">← Home</button>
+  <h2>🏆 My Rewards</h2>
+  <h1>⭐ <span id="rewardStars">0</span> Stars</h1>
+  <p id="rewardRank">Beginner</p>
+  <p>Keep learning and playing to earn more stars!</p>
+  <div id="badges"></div>
+ </div>
+</section>
+
 </div>
 
-</section>
-
-<section id="abc" class="panel" hidden>
-<h2>🔤 English Alphabet</h2>
-<div id="abcList" class="cards"></div>
-<button class="action back" onclick="home()">← Home</button>
-</section>
-
-<section id="hindi" class="panel" hidden>
-<h2>अ आ इ - हिंदी वर्णमाला</h2>
-<div id="hindiList" class="cards"></div>
-<button class="action back" onclick="home()">← Home</button>
-</section>
-
-<section id="numbers" class="panel" hidden>
-<h2>🔢 Learn Numbers</h2>
-<div id="numberList" class="cards"></div>
-<button class="action back" onclick="home()">← Home</button>
-</section>
-
-<section id="animals" class="panel" hidden>
-<h2>🐘 Animals and Birds</h2>
-<div id="animalList" class="cards"></div>
-<button class="action back" onclick="home()">← Home</button>
-</section>
-
-<section id="quiz" class="panel" hidden>
-<h2>🧠 Super Quiz!</h2>
-<div id="quizArea"></div>
-<button class="action back" onclick="home()">← Home</button>
-</section>
-
-<section id="rewards" class="panel" hidden>
-<h2>🏆 My Rewards</h2>
-<div style="font-size:65px;text-align:center">🏅</div>
-<h2 style="text-align:center">⭐ <span id="rewardCount">0</span> Stars</h2>
-<p style="text-align:center">Keep learning to become a champion!</p>
-<button class="action back" onclick="home()">← Home</button>
-</section>
-
-</main>
-
-<footer>❤️ Made for curious little minds ❤️</footer>
+<footer>🦁 Smart Kids World • Keep Learning, Keep Smiling! 🌈</footer>
 
 <script>
-let stars=Number(localStorage.getItem("kidsStars")||0);
+let stars = Number(localStorage.getItem("skwStars") || 0);
+let bestScore = Number(localStorage.getItem("skwBest") || 0);
+let lastDifficulty = "easy";
+let questions = [];
+let questionIndex = 0;
+let score = 0;
+let streak = 0;
+let timeLeft = 15;
+let timer = null;
+let answered = false;
 
-function updateStars(){
- document.getElementById("stars").textContent=stars;
- document.getElementById("rewardCount").textContent=stars;
- localStorage.setItem("kidsStars",stars);
+function saveStars(){
+ localStorage.setItem("skwStars",stars);
+ document.getElementById("starCount").textContent=stars;
+ document.getElementById("rewardStars").textContent=stars;
+ let rank=getRank(stars);
+ document.getElementById("rank").textContent=rank;
+ document.getElementById("rewardRank").textContent="Your Rank: "+rank;
+ let badges=[];
+ if(stars>=5)badges.push("🌟 Star Collector");
+ if(stars>=20)badges.push("🏅 Super Learner");
+ if(stars>=50)badges.push("🥇 Quiz Champion");
+ if(stars>=100)badges.push("👑 Learning Legend");
+ document.getElementById("badges").innerHTML=badges.length?badges.map(x=>"<p>"+x+"</p>").join(""):"Complete quizzes to unlock badges! 🌱";
+}
+function getRank(n){
+ if(n>=100)return "👑 Learning Legend";
+ if(n>=50)return "🥇 Quiz Champion";
+ if(n>=20)return "🏅 Super Learner";
+ if(n>=5)return "🌟 Star Collector";
+ return "🌱 Beginner";
+}
+saveStars();
+
+function openSection(id){
+ document.querySelectorAll(".container section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ if(id==="rewards")saveStars();
+ window.scrollTo(0,0);
+}
+function goHome(){
+ clearInterval(timer);
+ document.querySelectorAll(".container section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById("home").classList.remove("hidden");
+ window.scrollTo(0,0);
 }
 
-function speak(word,lang){
- if(!("speechSynthesis" in window)){
-  alert("Voice is not available in this browser.");
-  return;
- }
- speechSynthesis.cancel();
- let msg=new SpeechSynthesisUtterance(word);
- msg.lang=lang;
- msg.rate=.85;
- speechSynthesis.speak(msg);
+function updateSuggestion(){
+ let level=document.getElementById("ageLevel").value;
+ let msg={
+  little:"Suggested quiz: Easy 🌱",
+  young:"Suggested quiz: Easy / Medium 🚀",
+  super:"Suggested quiz: Medium / Hard 🔥",
+  champion:"Suggested quiz: Hard / Expert 👑"
+ };
+ document.getElementById("suggestion").textContent=msg[level];
 }
-
-function openPage(id){
- home();
- document.getElementById("home").hidden=true;
- document.getElementById(id).hidden=false;
- if(id==="rewards")updateStars();
-}
-
-function home(){
- ["abc","hindi","numbers","animals","quiz","rewards"].forEach(id=>{
-  document.getElementById(id).hidden=true;
- });
- document.getElementById("home").hidden=false;
-}
-
-function makeCards(id,items,lang){
- document.getElementById(id).innerHTML=items.map(item=>
-  `<div class="learn"><strong>${item[0]}</strong>${item[1]}<br><button class="action" onclick="speak('${item[2]||item[1]}','${lang}')">🔊 Listen</button></div>`
+function makeCards(id,data){
+ document.getElementById(id).innerHTML=data.map(x=>
+ `<div class="learning-card"><span class="big">${x[0]}</span>${x[1]}<br><small>${x[2]}</small></div>`
  ).join("");
 }
 
-const words=["Apple","Ball","Cat","Dog","Elephant","Fish","Goat","Hat","Ice cream","Jug","Kite","Lion","Mango","Nest","Orange","Parrot","Queen","Rabbit","Sun","Tiger","Umbrella","Van","Watch","Xylophone","Yak","Zebra"];
+makeCards("abcCards",[
+ ["🍎","A a","Apple"],["⚽","B b","Ball"],["🐱","C c","Cat"],
+ ["🐶","D d","Dog"],["🥚","E e","Egg"],["🐟","F f","Fish"],
+ ["🍇","G g","Grapes"],["🏠","H h","House"],["🍦","I i","Ice Cream"],
+ ["🫙","J j","Jug"],["🪁","K k","Kite"],["🦁","L l","Lion"],
+ ["🥭","M m","Mango"],["🪺","N n","Nest"],["🍊","O o","Orange"],
+ ["🦜","P p","Parrot"],["👸","Q q","Queen"],["🐀","R r","Rat"],
+ ["☀️","S s","Sun"],["🐯","T t","Tiger"],["☂️","U u","Umbrella"],
+ ["🚐","V v","Van"],["⌚","W w","Watch"],["❌","X x","X-ray"],
+ ["🛳️","Y y","Yacht"],["🦓","Z z","Zebra"]
+]);
+makeCards("hindiCards",[
+ ["अ","अ से अनार","Pomegranate"],["आ","आ से आम","Mango"],
+ ["इ","इ से इमली","Tamarind"],["ई","ई से ईख","Sugarcane"],
+ ["उ","उ से उल्लू","Owl"],["ऊ","ऊ से ऊन","Wool"],
+ ["ए","ए से एड़ी","Heel"],["ऐ","ऐ से ऐनक","Glasses"],
+ ["ओ","ओ से ओखली","Mortar"],["औ","औ से औरत","Woman"],
+ ["क","क से कमल","Lotus"],["ख","ख से खरगोश","Rabbit"],
+ ["ग","ग से गमला","Pot"],["घ","घ से घर","House"],
+ ["च","च से चम्मच","Spoon"],["ज","ज से जहाज","Ship"]
+]);
+makeCards("numberCards",Array.from({length:20},(_,i)=>[
+ ["🔢","🧮","🎯","⭐"][i%4],String(i+1),["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten","Eleven","Twelve","Thirteen","Fourteen","Fifteen","Sixteen","Seventeen","Eighteen","Nineteen","Twenty"][i]
+]));
+makeCards("animalCards",[
+ ["🦁","Lion","शेर"],["🐘","Elephant","हाथी"],["🐯","Tiger","बाघ"],
+ ["🐵","Monkey","बंदर"],["🐰","Rabbit","खरगोश"],["🐼","Panda","पांडा"],
+ ["🦒","Giraffe","जिराफ"],["🐴","Horse","घोड़ा"],["🐮","Cow","गाय"],
+ ["🐶","Dog","कुत्ता"],["🐱","Cat","बिल्ली"],["🐸","Frog","मेंढक"],
+ ["🦚","Peacock","मोर"],["🐬","Dolphin","डॉल्फिन"],["🦋","Butterfly","तितली"]
+]);
 
-makeCards("abcList","ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map((x,i)=>[x,words[i],x+" for "+words[i]]),"en-IN");
+// Each level has a question bank. Ten questions are randomly selected per round.
+const banks={
+easy:[
+["Which animal says Meow? / म्याऊँ कौन करता है?",["Dog","Cat","Cow","Lion"],1],
+["What is 2 + 3? / 2 + 3 कितना है?",["4","5","6","7"],1],
+["Which fruit is yellow? / कौन सा फल पीला है?",["Apple","Banana","Grapes","Cherry"],1],
+["How many days are in a week? / सप्ताह में कितने दिन?",["5","6","7","8"],2],
+["Which is the king of the jungle? / जंगल का राजा कौन है?",["Elephant","Lion","Rabbit","Deer"],1],
+["What comes after 9? / 9 के बाद क्या आता है?",["8","10","11","12"],1],
+["Which animal gives us milk? / दूध कौन देता है?",["Cow","Tiger","Fox","Lion"],0],
+["How many legs does a spider have? / मकड़ी के कितने पैर होते हैं?",["4","6","8","10"],2],
+["Which one can fly? / कौन उड़ सकता है?",["Fish","Bird","Dog","Cow"],1],
+["What is the colour of the sky? / आसमान का रंग क्या है?",["Green","Blue","Red","Black"],1],
+["Which shape has three sides? / तीन भुजाओं वाली आकृति?",["Circle","Square","Triangle","Oval"],2],
+["What is 5 - 2? / 5 - 2 कितना है?",["2","3","4","5"],1],
+["Which is a vegetable? / इनमें सब्जी कौन सी है?",["Mango","Potato","Banana","Apple"],1],
+["Which animal lives in water? / पानी में कौन रहता है?",["Fish","Camel","Horse","Cat"],0]
+],
+medium:[
+["What is 12 × 3? / 12 × 3 कितना है?",["24","36","30","42"],1],
+["Which planet is called the Red Planet? / लाल ग्रह कौन सा है?",["Earth","Mars","Venus","Jupiter"],1],
+["How many sides does a hexagon have? / षट्भुज की कितनी भुजाएँ?",["5","6","7","8"],1],
+["What is 100 ÷ 4? / 100 ÷ 4 कितना है?",["20","25","30","40"],1],
+["Which is the largest ocean? / सबसे बड़ा महासागर कौन सा है?",["Indian","Atlantic","Pacific","Arctic"],2],
+["What is the opposite of Ancient? / Ancient का विलोम?",["Old","Modern","Past","Early"],1],
+["How many months have 31 days? / कितने महीनों में 31 दिन होते हैं?",["5","6","7","8"],2],
+["What is 15 + 27? / 15 + 27 कितना है?",["40","41","42","43"],2],
+["Which gas do plants absorb? / पौधे कौन सी गैस लेते हैं?",["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],2],
+["What is the square of 9? / 9 का वर्ग कितना है?",["18","72","81","99"],2],
+["Which is the fastest land animal? / सबसे तेज़ ज़मीनी जानवर?",["Lion","Cheetah","Horse","Tiger"],1],
+["How many degrees are in a right angle? / समकोण कितने डिग्री का होता है?",["45","60","90","180"],2],
+["What is the plural of Child? / Child का बहुवचन?",["Childs","Children","Childes","Childrens"],1],
+["Which organ pumps blood? / खून पंप करने वाला अंग?",["Brain","Lungs","Heart","Kidney"],2]
+],
+hard:[
+["What is 144 ÷ 12? / 144 ÷ 12 कितना है?",["10","11","12","14"],2],
+["What is the chemical symbol for gold? / सोने का रासायनिक चिन्ह?",["Ag","Au","Fe","Go"],1],
+["Which is the largest planet? / सबसे बड़ा ग्रह?",["Earth","Saturn","Jupiter","Neptune"],2],
+["What is 25% of 200? / 200 का 25% कितना है?",["25","40","50","75"],2],
+["Who wrote the national anthem of India? / भारत का राष्ट्रगान किसने लिखा?",["Mahatma Gandhi","Rabindranath Tagore","Nehru","Subhas Bose"],1],
+["How many bones are in an adult human body? / वयस्क मानव शरीर में कितनी हड्डियाँ?",["196","206","216","226"],1],
+["What is the smallest prime number? / सबसे छोटी अभाज्य संख्या?",["0","1","2","3"],2],
+["Which part of the cell contains DNA? / कोशिका में DNA कहाँ होता है?",["Nucleus","Membrane","Cytoplasm","Wall"],0],
+["What is the capital of Australia? / ऑस्ट्रेलिया की राजधानी?",["Sydney","Melbourne","Canberra","Perth"],2],
+["What is 13 squared? / 13 का वर्ग?",["156","169","179","196"],1],
+["Which vitamin is made in skin by sunlight? / धूप से कौन सा विटामिन बनता है?",["A","B12","C","D"],3],
+["What is the boiling point of water at sea level? / पानी का क्वथनांक?",["50°C","75°C","100°C","120°C"],2],
+["Which is the longest river in India? / भारत की सबसे लंबी नदी?",["Yamuna","Ganga","Godavari","Narmada"],1],
+["How many players are on a cricket team? / क्रिकेट टीम में कितने खिलाड़ी?",["9","10","11","12"],2]
+],
+expert:[
+["What is the square root of 625? / 625 का वर्गमूल?",["15","20","25","35"],2],
+["Which element has atomic number 1? / परमाणु संख्या 1 वाला तत्व?",["Helium","Hydrogen","Oxygen","Carbon"],1],
+["What is the value of 2 to the power 5? / 2 की घात 5?",["16","24","32","64"],2],
+["Which layer protects Earth from harmful UV rays? / UV किरणों से कौन सी परत बचाती है?",["Ozone","Troposphere","Core","Mantle"],0],
+["What is the capital of Bhutan? / भूटान की राजधानी?",["Thimphu","Dhaka","Kathmandu","Colombo"],0],
+["What is 17 × 19? / 17 × 19 कितना है?",["313","323","333","343"],1],
+["Which blood cells help fight infection? / संक्रमण से कौन सी रक्त कोशिकाएँ लड़ती हैं?",["Red cells","White cells","Platelets","Plasma"],1],
+["What is the chemical formula of water? / पानी का रासायनिक सूत्र?",["CO2","H2O","O2","NaCl"],1],
+["Which number is not a prime number? / कौन सी संख्या अभाज्य नहीं है?",["7","11","15","17"],2],
+["What is the sum of angles in a triangle? / त्रिभुज के कोणों का योग?",["90°","180°","270°","360°"],1],
+["Which is the powerhouse of the cell? / कोशिका का ऊर्जा गृह?",["Nucleus","Ribosome","Mitochondria","Golgi body"],2],
+["What is 3/4 as a percentage? / 3/4 प्रतिशत में कितना?",["25%","50%","75%","80%"],2],
+["Which Indian scientist is known for the Raman Effect? / रमन प्रभाव किसने खोजा?",["C.V. Raman","Homi Bhabha","Vikram Sarabhai","A.P.J. Abdul Kalam"],0],
+["What is the next prime number after 19? / 19 के बाद अगली अभाज्य संख्या?",["20","21","23","25"],2]
+]
+};
 
-makeCards("hindiList",["अ","आ","इ","ई","उ","ऊ","ए","ऐ","ओ","औ","क","ख","ग","घ","च","छ","ज","झ","ट","ठ","ड","त","द","न","प","ब","म","य","र","ल","व","श","स","ह"].map(x=>[x,"अक्षर "+x,x]),"hi-IN");
-
-makeCards("numberList",["One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"].map((x,i)=>[i+1,x,x]),"en-IN");
-
-makeCards("animalList",[
- ["🦁","Lion","Lion शेर"],
- ["🐘","Elephant","Elephant हाथी"],
- ["🐱","Cat","Cat बिल्ली"],
- ["🐶","Dog","Dog कुत्ता"],
- ["🐒","Monkey","Monkey बंदर"],
- ["🐰","Rabbit","Rabbit खरगोश"],
- ["🐦","Bird","Bird चिड़िया"],
- ["🐟","Fish","Fish मछली"],
- ["🐄","Cow","Cow गाय"]
-],"hi-IN");
-
-const questions=[
- {q:"Which animal is called the king of the jungle?",a:["Lion","Cow","Rabbit"],c:"Lion"},
- {q:"2 + 3 = ?",a:["4","5","6"],c:"5"},
- {q:"Apple in Hindi?",a:["आम","सेब","केला"],c:"सेब"},
- {q:"How many days are in a week?",a:["5","6","7"],c:"7"},
- {q:"Which one is a bird?",a:["Fish","Parrot","Dog"],c:"Parrot"}
-];
-
-let qi=0,score=0;
-
-function startQuiz(){
- qi=0;
+function shuffle(arr){
+ let a=[...arr];
+ for(let i=a.length-1;i>0;i--){
+  let j=Math.floor(Math.random()*(i+1));
+  [a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
+function showDifficulty(){
+ clearInterval(timer);
+ document.getElementById("quizResult").classList.add("hidden");
+ document.getElementById("quizGame").classList.add("hidden");
+ document.getElementById("difficultySelect").classList.remove("hidden");
+}
+function startQuiz(level){
+ clearInterval(timer);
+ lastDifficulty=level;
+ questions=shuffle(banks[level]).slice(0,10);
+ questionIndex=0;
  score=0;
- openPage("quiz");
- nextQuestion();
+ streak=0;
+ document.getElementById("difficultySelect").classList.add("hidden");
+ document.getElementById("quizResult").classList.add("hidden");
+ document.getElementById("quizGame").classList.remove("hidden");
+ showQuestion();
 }
+function showQuestion(){
+ clearInterval(timer);
+ answered=false;
+ timeLeft=15;
+ let q=questions[questionIndex];
+ document.getElementById("questionNumber").textContent=`Question ${questionIndex+1}/10`;
+ document.getElementById("scoreText").textContent="⭐ "+score;
+ document.getElementById("timeText").textContent="⏱️ 15 sec";
+ document.getElementById("timerBar").style.width="100%";
+ document.getElementById("timerBar").style.background="#20ae79";
+ document.getElementById("progressBar").style.width=(questionIndex*10)+"%";
+ document.getElementById("questionText").textContent=q[0];
+ document.getElementById("feedback").textContent="";
+ document.getElementById("nextButton").classList.add("hidden");
 
-function nextQuestion(){
- if(qi>=questions.length){
-  document.getElementById("quizArea").innerHTML="<h2>🎉 Quiz Complete!</h2><p>Your score: "+score+"/"+questions.length+"</p><button class='action' onclick='startQuiz()'>Play Again</button>";
-  return;
- }
-
- let q=questions[qi];
- document.getElementById("quizArea").innerHTML="<p>Question "+(qi+1)+" of "+questions.length+"</p><h3>"+q.q+"</h3>"+q.a.map((a,i)=>"<button class='answer' onclick='checkAnswer("+i+")'>"+a+"</button>").join("");
+ let correct=q[2];
+ let options=q[1].map((v,i)=>({text:v,correct:i===correct}));
+ options=shuffle(options);
+ document.getElementById("answers").innerHTML="";
+ options.forEach(opt=>{
+  let b=document.createElement("button");
+  b.textContent=opt.text;
+  b.onclick=()=>checkAnswer(b,opt.correct);
+  document.getElementById("answers").appendChild(b);
+ });
+ timer=setInterval(()=>{
+  timeLeft--;
+  document.getElementById("timeText").textContent="⏱️ "+timeLeft+" sec";
+  document.getElementById("timerBar").style.width=(timeLeft/15*100)+"%";
+  if(timeLeft<=5)document.getElementById("timerBar").style.background="#e85b69";
+  if(timeLeft<=0){
+   clearInterval(timer);
+   checkAnswer(null,false,true);
+  }
+ },1000);
 }
+function checkAnswer(button,isCorrect,timedOut=false){
+ if(answered)return;
+ answered=true;
+ clearInterval(timer);
+ let all=document.querySelectorAll("#answers button");
+ all.forEach(b=>b.disabled=true);
 
-function checkAnswer(index){
- let q=questions[qi];
- let correct=q.a[index]===q.c;
-
- if(correct){
+ let q=questions[questionIndex];
+ let correctAnswer=q[1][q[2]];
+ if(isCorrect){
   score++;
+  streak++;
   stars++;
-  updateStars();
+  let bonus=streak%3===0;
+  if(bonus)stars+=2;
+  document.getElementById("feedback").textContent=bonus?"🎉 Correct! 3 in a row! +3 Stars!":"✅ Correct! +1 Star!";
+  if(button)button.classList.add("correct");
+  saveStars();
+ }else{
+  streak=0;
+  if(button)button.classList.add("wrong");
+  document.getElementById("feedback").textContent=timedOut?"⏰ Time's up! Correct answer: "+correctAnswer:"❌ Correct answer: "+correctAnswer;
+  all.forEach(b=>{
+   if(b.textContent===correctAnswer)b.classList.add("correct");
+  });
  }
-
- let area=document.getElementById("quizArea");
- area.innerHTML+="<p>"+(correct?"🎉 Correct! You earned a star!":"😊 Good try! Correct answer: "+q.c)+"</p><button class='action' onclick='nextQuestion()'>Next ➜</button>";
- qi++;
+ document.getElementById("scoreText").textContent="⭐ "+score;
+ document.getElementById("nextButton").textContent=questionIndex===9?"See Result 🏆":"Next Question →";
+ document.getElementById("nextButton").classList.remove("hidden");
 }
+function nextQuestion(){
+ if(questionIndex<9){
+  questionIndex++;
+  showQuestion();
+ }else{
+  finishQuiz();
+ }
+}
+function finishQuiz(){
+ clearInterval(timer);
+ document.getElementById("quizGame").classList.add("hidden");
+ document.getElementById("quizResult").classList.remove("hidden");
+ document.getElementById("progressBar").style.width="100%";
+ if(score>bestScore){
+  bestScore=score;
+  localStorage.setItem("skwBest",bestScore);
+ }
+ let emoji=score===10?"🏆":score>=7?"🥇":score>=4?"🌟":"💪";
+ let title=score===10?"Perfect Champion!":score>=7?"Amazing Work!":score>=4?"Good Job!":"Keep Practising!";
+ let message=score===10?"Incredible! You got every answer right!":score>=7?"Excellent work! You're becoming a quiz champion!":score>=4?"Nice effort! Practice and try again!":"Don't give up! Every champion learns by practising.";
+ document.getElementById("resultEmoji").textContent=emoji;
+ document.getElementById("resultTitle").textContent=title;
+ document.getElementById("finalScore").textContent=score+"/10";
+ document.getElementById("resultMessage").textContent=message+" Best score: "+bestScore+"/10";
+ saveStars();
+}
+updateSuggestion();
 
-updateStars();
-</script>
-
-<script>
 // Register offline support
 if("serviceWorker" in navigator){
  window.addEventListener("load",function(){
   navigator.serviceWorker.register("./service-worker.js")
-   .then(function(){
-    console.log("Offline support enabled!");
-   })
-   .catch(function(error){
-    console.error("Service worker error:",error);
-   });
+   .catch(function(error){console.log("Service worker error:",error);});
  });
 }
-
-// Install app button
-let deferredPrompt=null;
-const installButton=document.getElementById("installButton");
-
-// Hide the button if the app is already running as an installed app
-if(window.matchMedia("(display-mode: standalone)").matches || navigator.standalone===true){
- installButton.style.display="none";
-}
-
-window.addEventListener("beforeinstallprompt",function(event){
- event.preventDefault();
- deferredPrompt=event;
- installButton.style.display="block";
-});
-
-async function installApp(){
- if(deferredPrompt){
-  deferredPrompt.prompt();
-  const choice=await deferredPrompt.userChoice;
-  deferredPrompt=null;
-
-  if(choice.outcome==="accepted"){
-   installButton.style.display="none";
-  }
- }else{
-  alert("Chrome ke 3 dots ⋮ par click karein, phir Install app ya Add to Home screen chunein.");
- }
-}
-
-window.addEventListener("appinstalled",function(){
- installButton.style.display="none";
-});
 </script>
-
 </body>
 </html>
